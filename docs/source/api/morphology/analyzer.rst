@@ -17,6 +17,28 @@ Classes
 .. autoclass:: camel_tools.morphology.analyzer.Analyzer
    :members:
 
+Backoff modes
+-------------
+
+When a word has no entry in the morphology database, the analyzer can fall
+back on analyses built from the database's unknown stem (``NOAN``) entries,
+with the word's own stem substituted into them. A backoff mode is written as
+``<CONDITION>_<ACTION>``: the condition decides when backoff analyses are
+produced, and the action decides which backoff stems are used.
+
+- ``NONE``: no backoff. This is the default.
+- ``NOAN_ALL``: back off only when the word has no analysis, using every
+  backoff stem category in the database.
+- ``NOAN_PROP``: back off only when the word has no analysis, using proper
+  noun stems only (``NOUN_PROP``).
+- ``ADD_ALL``: always add backoff analyses to the regular ones, using every
+  backoff stem category in the database.
+- ``ADD_PROP``: always add backoff analyses to the regular ones, using proper
+  noun stems only (``NOUN_PROP``).
+
+Backoff analyses set ``source`` and ``pattern`` to ``'backoff'``, so they can
+be told apart from analyses that come from the database.
+
 Examples
 --------
 
