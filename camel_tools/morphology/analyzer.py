@@ -140,9 +140,26 @@ class Analyzer:
     Args:
         db (:obj:`~camel_tools.morphology.database.MorphologyDB`): Database to
             use for analysis. Must be opened in analysis or reinflection mode.
-        backoff (:obj:`str`, optional): Backoff mode. Can be one of the
-            following: 'NONE', 'NOAN_ALL', 'NOAN_PROP', 'ADD_ALL', or
-            'ADD_PROP'. Defaults to 'NONE'.
+        backoff (:obj:`str`, optional): Backoff mode. Backoff analyses are
+            built from the database's unknown stem (``NOAN``) entries by
+            substituting the analyzed word's stem into them. A mode is
+            written as ``<CONDITION>_<ACTION>``: the condition decides when
+            backoff analyses are produced and the action decides which
+            backoff stems are used.
+
+            Conditions:
+
+            - ``NOAN``: back off only when the word has no analysis.
+            - ``ADD``: always add backoff analyses to the regular ones.
+
+            Actions:
+
+            - ``ALL``: use every backoff stem category in the database.
+            - ``PROP``: use proper noun stems only (``NOUN_PROP``).
+
+            Can be one of the following: 'NONE', 'NOAN_ALL', 'NOAN_PROP',
+            'ADD_ALL', or 'ADD_PROP'. 'NONE' disables backoff entirely.
+            Defaults to 'NONE'.
         norm_map (:obj:`~camel_tools.utils.charmap.CharMapper`, optional):
             Character map for normalizing input words. If set to None, then
             :const:`DEFAULT_NORMALIZE_MAP` is used.
