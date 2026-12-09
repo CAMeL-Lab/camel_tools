@@ -58,7 +58,6 @@ def _get_appdatadir():
 
 
 CT_DATA_PATH_DEFAULT = _get_appdatadir()
-CT_DATA_PATH_DEFAULT.mkdir(parents=True, exist_ok=True)
 CT_DATA_DIR = CT_DATA_PATH_DEFAULT
 
 if os.environ.get('CAMELTOOLS_DATA') is not None:
@@ -250,6 +249,7 @@ class Catalogue:
         """
 
         cat_path = Catalogue.get_default_catalogue_path()
+        cat_path.parent.mkdir(parents=True, exist_ok=True)
         HTTPDownloader.download(CATALOGUE_URL, cat_path)
 
     @staticmethod
