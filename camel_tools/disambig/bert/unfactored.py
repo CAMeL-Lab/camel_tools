@@ -99,7 +99,7 @@ class _BERTFeatureTagger:
 
         return labels
 
-    def _align_predictions(self, predictions, label_ids, sent_ids):
+    def _align_predictions(self, predictions, label_ids):
         """Aligns the predictions of the model with the inputs and it takes
         care of getting rid of the padding token.
 
@@ -108,11 +108,10 @@ class _BERTFeatureTagger:
             label_ids (:obj:`np.ndarray`): The label ids of the inputs.
                 They will always be the ids of Os since we're dealing with a
                 test dataset. Note that label_ids are also padded.
-            sent_ids (:obj:`np.ndarray`): The sent ids of the inputs.
 
         Returns:
             :obj:`list` of :obj:`list` of :obj:`str`: The predicted labels for
-            all the sentences in the batch
+            all the segments in the batch
         """
 
         preds = np.argmax(predictions, axis=2)
@@ -124,13 +123,7 @@ class _BERTFeatureTagger:
                 if label_ids[i, j] != nn.CrossEntropyLoss().ignore_index:
                     preds_list[i].append(self._labels_map[preds[i][j]])
 
-        # Collating the predicted labels based on the sentence ids
-        final_preds_list = [[] for _ in range(len(set(sent_ids)))]
-        for i, id in enumerate(sent_ids):
-            id = id - sent_ids[0]
-            final_preds_list[id].extend(preds_list[i])
-
-        return final_preds_list
+        return preds_list
 
     def predict(self, sentences, batch_size=32, max_seq_length=512):
         """Predict the morphosyntactic labels of a list of sentences.
@@ -163,9 +156,7 @@ class _BERTFeatureTagger:
                                  shuffle=False, drop_last=False,
                                  collate_fn=self._collate_fn)
 
-        label_ids = None
-        preds = None
-        sent_ids = None
+        predictions = [[] for _ in sorted_sentences_text]
 
         device = ('cuda' if self._use_gpu and torch.cuda.is_available()
                   else 'cpu')
@@ -179,18 +170,19 @@ class _BERTFeatureTagger:
                           'token_type_ids': batch['token_type_ids'],
                           'attention_mask': batch['attention_mask']}
 
-                label_ids = (batch['label_ids'] if label_ids is None
-                             else torch.cat((label_ids, batch['label_ids'])))
-                sent_ids = (batch['sent_id'] if sent_ids is None
-                            else torch.cat((sent_ids, batch['sent_id'])))
-
+                label_ids = batch['label_ids']
+                sent_ids = batch['sent_id']
                 logits = self._model(**inputs)[0]
 
-                preds = logits if preds is None else torch.cat((preds, logits),
-                                                               dim=0)
-        predictions = self._align_predictions(preds.cpu().numpy(),
-                                              label_ids.cpu().numpy(),
-                                              sent_ids.cpu().numpy())
+                # Each batch is padded to its own longest segment (see
+                # _collate_fn), so batches are aligned one at a time.
+                preds_list = self._align_predictions(logits.cpu().numpy(),
+                                                     label_ids.cpu().numpy())
+
+                # Collating the predicted labels based on the sentence ids.
+                # The segments of a long sentence can be in different batches.
+                for id, preds in zip(sent_ids.tolist(), preds_list):
+                    predictions[id].extend(preds)
 
         sorted_predictions_pair = zip(sorted_sentences_idx, predictions)
         sorted_predictions = sorted(sorted_predictions_pair,
