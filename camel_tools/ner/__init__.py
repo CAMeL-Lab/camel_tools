@@ -26,12 +26,17 @@
 """This module contains the CAMeL Tools Named Entity Recognition component.
 """
 
-import numpy as np
-import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader, Dataset
-from transformers import BertForTokenClassification, BertTokenizer
-from transformers import utils as tf_utils
+from camel_tools._optional_deps import dl_import_error
+
+try:
+    import numpy as np
+    import torch
+    import torch.nn as nn
+    from torch.utils.data import DataLoader, Dataset
+    from transformers import BertForTokenClassification, BertTokenizer
+    from transformers import utils as tf_utils
+except ImportError as error:
+    raise dl_import_error('camel_tools.ner') from error
 
 from camel_tools.data import CATALOGUE
 
