@@ -166,6 +166,35 @@ path. Below are the instructions to do so (on Windows 10):
 * Click **OK** on all the opened windows.
 
 
+Deep learning components
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The core components of CAMeL Tools are the text utilities, tokenizers,
+morphology, the tagger and MLE disambiguation. They don't need PyTorch,
+transformers or scikit-learn.
+
+The deep learning components (``camel_tools.ner``, ``camel_tools.sentiment``,
+``camel_tools.dialectid`` and ``camel_tools.disambig.bert``) are installed with
+the ``dl`` extra:
+
+.. code-block:: bash
+
+   pip install "camel-tools[dl]"
+
+   # or run the following if you already have camel_tools installed
+   pip install "camel-tools[dl]" --upgrade
+
+On Windows, add the same PyTorch index that the Windows instructions above use:
+
+.. code-block:: bash
+
+   pip install "camel-tools[dl]" -f https://download.pytorch.org/whl/torch_stable.html
+
+The extra also installs the dependencies that build the KenLM bindings, so the
+CMake and Boost requirements above only apply when you install it. Importing a
+deep learning component without the extra raises an ``ImportError`` that says
+how to install it.
+
 Next Steps
 ----------
 
