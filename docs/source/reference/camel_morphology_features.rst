@@ -44,6 +44,7 @@ All these features have a closed set of possible values as described below.
   * **f** - Feminine
   * **m** - Masculine
   * **na** - Not applicable
+  * **u** - Undefined
 
 * **mod** - Mood
 
@@ -72,7 +73,10 @@ All these features have a closed set of possible values as described below.
 
   * **n** - No (irrational)
   * **y** - Yes (rational)
+  * **r** - Rational
+  * **i** - Irrational
   * **na** - Not applicable
+  * **u** - Undefined
 
 * **stt** - State
 
@@ -133,7 +137,7 @@ All these features have a closed set of possible values as described below.
   * **na** - Not applicable
   * **Aa_prondem** - Demonstrative particle *Aa*
   * **Al_det** - Determiner
-  * **AlmA_neg** - Determiner *Al* + negative particle *mA*
+  * **AlmA_detneg** - Determiner *Al* + negative particle *mA*
   * **lA_neg** - Negative particle *lA*
   * **mA_neg** - Negative particle *mA*
   * **ma_neg** - Negative particle *ma*
@@ -245,6 +249,26 @@ All these features have a closed set of possible values as described below.
   * **man_rel** - Relative pronoun *man*
   * **ma_sub** - Subordinating conjunction *ma*
   * **mA_sub** - Subordinating conjunction *mA*
+
+* **enc1** - Second pronominal enclitic (Egyptian Arabic)
+
+  * **0** - No enclitic
+  * **na** - Not applicable
+  * **1s_dobj** - 1st person singular direct object
+  * **1s_iobj** - 1st person singular indirect object
+  * **1p_iobj** - 1st person plural indirect object
+  * **2p_iobj** - 2nd person plural indirect object
+  * **2fs_iobj** - 2nd person feminine singular indirect object
+  * **2ms_iobj** - 2nd person masculine singular indirect object
+  * **3p_iobj** - 3rd person plural indirect object
+  * **3fs_iobj** - 3rd person feminine singular indirect object
+  * **3ms_iobj** - 3rd person masculine singular indirect object
+
+* **enc2** - Negation enclitic (Egyptian Arabic)
+
+  * **0** - No enclitic
+  * **na** - Not applicable
+  * **part_neg** - Negative particle *$*
 
 Lexical Features
 ^^^^^^^^^^^^^^^^
