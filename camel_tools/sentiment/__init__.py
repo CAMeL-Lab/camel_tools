@@ -27,7 +27,7 @@
 """This module contains the CAMeL Tools sentiment analyzer component.
 """
 
-from camel_tools._optional_deps import dl_import_error
+from camel_tools._optional_deps import raise_dl_import_error
 
 try:
     import torch
@@ -35,8 +35,8 @@ try:
     from torch.utils.data import Dataset, DataLoader
     from transformers import BertTokenizer, BertForSequenceClassification
     from transformers import utils as tf_utils
-except ImportError as error:
-    raise dl_import_error('camel_tools.sentiment') from error
+except ModuleNotFoundError as error:
+    raise_dl_import_error('camel_tools.sentiment', error)
 
 from camel_tools.data import CATALOGUE
 

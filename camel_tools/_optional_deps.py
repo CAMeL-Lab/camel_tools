@@ -27,6 +27,20 @@
 
 DL_EXTRA = 'dl'
 
+# The top level modules that the extra installs. One of these missing
+# altogether means the extra is not installed; a submodule missing from an
+# installed package was raised inside that package and is left alone.
+DL_MODULES = frozenset([
+    'dill',
+    'kenlm',
+    'numpy',
+    'pandas',
+    'scipy',
+    'sklearn',
+    'torch',
+    'transformers',
+])
+
 _INSTALL_HINT = (
     '{component} requires the deep learning dependencies, which are not '
     'installed. Install them with:\n\n'
@@ -34,17 +48,29 @@ _INSTALL_HINT = (
 )
 
 
-def dl_import_error(component):
-    """Create the error raised when a deep learning dependency is missing.
+def raise_dl_import_error(component, error):
+    """Raise the error for a failed import of a deep learning dependency.
+
+    A dependency that is not installed is reported with the install hint for
+    the extra. Any other failure, such as a wheel built against the wrong ABI
+    or a module missing from an installed dependency, is raised unchanged, so
+    that a broken install is not reported as a missing extra.
 
     Args:
         component (:obj:`str`): Name of the component being imported, for
             example ``'camel_tools.ner'``.
+        error (:obj:`ModuleNotFoundError`): The error raised by the import of
+            the dependencies.
 
-    Returns:
+    Raises:
+        :obj:`ModuleNotFoundError`: The given error, unchanged, when the
+            module it names is not one that the extra installs.
         :obj:`ImportError`: An error that explains how to install the missing
-        dependencies.
+            dependencies.
     """
 
-    return ImportError(_INSTALL_HINT.format(component=component,
-                                            extra=DL_EXTRA))
+    if error.name not in DL_MODULES:
+        raise error
+
+    raise ImportError(_INSTALL_HINT.format(component=component,
+                                           extra=DL_EXTRA)) from error

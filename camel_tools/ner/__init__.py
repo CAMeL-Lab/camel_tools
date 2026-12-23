@@ -26,7 +26,7 @@
 """This module contains the CAMeL Tools Named Entity Recognition component.
 """
 
-from camel_tools._optional_deps import dl_import_error
+from camel_tools._optional_deps import raise_dl_import_error
 
 try:
     import numpy as np
@@ -35,8 +35,8 @@ try:
     from torch.utils.data import DataLoader, Dataset
     from transformers import BertForTokenClassification, BertTokenizer
     from transformers import utils as tf_utils
-except ImportError as error:
-    raise dl_import_error('camel_tools.ner') from error
+except ModuleNotFoundError as error:
+    raise_dl_import_error('camel_tools.ner', error)
 
 from camel_tools.data import CATALOGUE
 

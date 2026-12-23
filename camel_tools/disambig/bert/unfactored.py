@@ -30,7 +30,7 @@ import warnings
 
 from cachetools import LFUCache
 
-from camel_tools._optional_deps import dl_import_error
+from camel_tools._optional_deps import raise_dl_import_error
 
 try:
     import numpy as np
@@ -39,8 +39,8 @@ try:
     from torch.utils.data import DataLoader
     from transformers import BertForTokenClassification, BertTokenizer
     from transformers import utils as tf_utils
-except ImportError as error:
-    raise dl_import_error('camel_tools.disambig.bert') from error
+except ModuleNotFoundError as error:
+    raise_dl_import_error('camel_tools.disambig.bert', error)
 
 from camel_tools.data import CATALOGUE
 from camel_tools.morphology.database import MorphologyDB
