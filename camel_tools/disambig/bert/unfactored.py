@@ -29,12 +29,18 @@ import pickle
 import warnings
 
 from cachetools import LFUCache
-import numpy as np
-import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader
-from transformers import BertForTokenClassification, BertTokenizer
-from transformers import utils as tf_utils
+
+from camel_tools._optional_deps import raise_dl_import_error
+
+try:
+    import numpy as np
+    import torch
+    import torch.nn as nn
+    from torch.utils.data import DataLoader
+    from transformers import BertForTokenClassification, BertTokenizer
+    from transformers import utils as tf_utils
+except ModuleNotFoundError as error:
+    raise_dl_import_error('camel_tools.disambig.bert', error)
 
 from camel_tools.data import CATALOGUE
 from camel_tools.morphology.database import MorphologyDB

@@ -38,22 +38,25 @@ import sys
 if sys.platform == 'win32':
     raise ModuleNotFoundError(
         'camel_tools.dialectid is not available on Windows.')
-else:
+
+from camel_tools._optional_deps import raise_dl_import_error
+
+try:
     import kenlm
-
-
-import numpy as np
-import pandas as pd
-import scipy as sp
-from sklearn.preprocessing import LabelEncoder
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.pipeline import FeatureUnion
-from sklearn.multiclass import OneVsRestClassifier
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.preprocessing import normalize
-from sklearn.metrics import accuracy_score, f1_score, recall_score
-from sklearn.metrics import precision_score
-import dill
+    import numpy as np
+    import pandas as pd
+    import scipy as sp
+    from sklearn.preprocessing import LabelEncoder
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.pipeline import FeatureUnion
+    from sklearn.multiclass import OneVsRestClassifier
+    from sklearn.naive_bayes import MultinomialNB
+    from sklearn.preprocessing import normalize
+    from sklearn.metrics import accuracy_score, f1_score, recall_score
+    from sklearn.metrics import precision_score
+    import dill
+except ModuleNotFoundError as error:
+    raise_dl_import_error('camel_tools.dialectid', error)
 
 from camel_tools.data import CATALOGUE
 from camel_tools.tokenizers.word import simple_word_tokenize

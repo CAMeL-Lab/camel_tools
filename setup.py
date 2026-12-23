@@ -65,28 +65,39 @@ README_FILE = os.path.join(os.path.dirname(__file__), 'README.rst')
 with open(README_FILE, 'r', encoding='utf-8') as version_fp:
     LONG_DESCRIPTION = version_fp.read().strip()
 
+# Dependencies of the core components: utilities, tokenizers, morphology,
+# tagger, data and MLE disambiguation.
 INSTALL_REQUIRES = [
     'cachetools>=6.0.0',
-    'camel-kenlm>=2026.02.07; platform_system!="Windows"',
-    'dill>=0.4.0',
     'docopt',
     'editdistance',
     'emoji>=2.0.0',
     'future',
     'muddler',
-    'numpy>=2.0.0',
-    'pandas',
     'pyrsistent',
     'regex',
     'requests',
-    'scikit-learn>=1.8.0',
-    'scipy',
     'six',
     'tabulate',
-    'torch>=2.0',
     'tqdm',
+]
+
+# Dependencies of the deep learning components: ner, sentiment, dialectid and
+# bert disambiguation. They are installed with the 'dl' extra.
+DL_INSTALL_REQUIRES = [
+    'camel-kenlm>=2026.02.07; platform_system!="Windows"',
+    'dill>=0.4.0',
+    'numpy>=2.0.0',
+    'pandas',
+    'scikit-learn>=1.8.0',
+    'scipy',
+    'torch>=2.0',
     'transformers>=4.44.0',
 ]
+
+EXTRAS_REQUIRE = {
+    'dl': DL_INSTALL_REQUIRES,
+}
 
 setup(
     name='camel_tools',
@@ -137,5 +148,6 @@ setup(
     long_description=LONG_DESCRIPTION,
     classifiers=CLASSIFIERS,
     install_requires=INSTALL_REQUIRES,
+    extras_require=EXTRAS_REQUIRE,
     python_requires='>=3.11.0'
 )
