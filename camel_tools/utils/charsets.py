@@ -90,11 +90,14 @@ AR_LETTERS_CHARSET = frozenset(u'\u0621\u0622\u0623\u0624\u0625\u0626\u0627'
                                u'\u0649\u064a\u0671\u067e\u0686\u06a4\u06af')
 AR_DIAC_CHARSET = frozenset(u'\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652'
                             u'\u0670'
-                            # Arabic Extended-A vowel signs (Unicode 6.1+),
-                            # used in Uthmani Quranic text: turned damma
-                            # below, curly fatha through curly kasratan, the
-                            # tone marks, and the open fathatan, dammatan and
-                            # kasratan.
+                            # Arabic Extended-A vowel signs, U+08E3..U+08F2,
+                            # used in Uthmani Quranic text. The range stops
+                            # before U+08F3, a Quranic annotation mark, and
+                            # excludes the letters at U+08A0..U+08B4; the tests
+                            # pin both boundaries. Written as a literal rather
+                            # than derived from unicodedata at import time so
+                            # the set does not change with the Python
+                            # version's copy of the Unicode database.
                             u'\u08e3\u08e4\u08e5\u08e6\u08e7\u08e8\u08e9'
                             u'\u08ea\u08eb\u08ec\u08ed\u08ee\u08ef'
                             u'\u08f0\u08f1\u08f2')
