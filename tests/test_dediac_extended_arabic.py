@@ -30,7 +30,8 @@ them in place because AR_DIAC_CHARSET only listed the basic U+064B-U+0652
 diacritics and U+0670.
 """
 
-from camel_tools.utils.charsets import AR_DIAC_CHARSET
+from camel_tools.utils.charsets import (
+    AR_CHARSET, AR_DIAC_CHARSET, AR_LETTERS_CHARSET)
 from camel_tools.utils.dediac import dediac_ar, dediac_bw
 
 
@@ -84,6 +85,40 @@ class TestExtendedArabicVowelSigns(object):
 
         for mark in (u'\u0611', u'\u0612', u'\u06d6', u'\u06e1', u'\u06e5'):
             assert dediac_ar(u'\u0628' + mark) == u'\u0628' + mark
+
+    def test_letters_in_the_same_block_are_left_intact(self):
+        """Test that the letters of Arabic Extended-A survive dediac_ar.
+
+        U+08A0 to U+08B4 are letters, not marks. Widening AR_DIAC_CHARSET to
+        the whole block instead of the vowel-sign range would strip them
+        silently, so this pins the boundary.
+        """
+
+        letters = [chr(cp) for cp in range(0x08A0, 0x08B5)]
+        for letter in letters:
+            assert dediac_ar(u'\u0628' + letter) == u'\u0628' + letter
+        assert dediac_ar(u''.join(letters)) == u''.join(letters)
+
+    def test_the_analyzer_sees_the_widened_charset(self):
+        """Test that adding the signs to AR_DIAC_CHARSET widens AR_CHARSET.
+
+        AR_CHARSET is the union of the letters and the diacritics, and the
+        analyzer builds its Arabic-token regex from it, so a token carrying
+        one of these signs now takes the Arabic path instead of the foreign
+        fallback. That is the intended behaviour, and this pins it rather
+        than leaving it as a side effect.
+        """
+
+        from camel_tools.morphology.analyzer import _is_ar
+
+        assert AR_DIAC_CHARSET <= AR_CHARSET
+        assert AR_LETTERS_CHARSET <= AR_CHARSET
+        for cp in range(0x08E3, 0x08F3):
+            assert _is_ar(chr(cp)) is True, hex(cp)
+
+        # The range stops at U+08F2: U+08F3 is a Quranic annotation mark and
+        # is not in the charset.
+        assert _is_ar(u'\u08f3') is False
 
     def test_dediac_bw_is_unaffected(self):
         """Test that the Buckwalter dediacritizer still behaves as before.
