@@ -78,6 +78,11 @@ All these features have a closed set of possible values as described below.
   * **na** - Not applicable
   * **u** - Undefined
 
+  Both pairs appear in ``calima-msa-r13``: nouns and proper nouns mostly carry
+  **r** or **i**, while verbs, adjectives and closed-class words such as
+  pronouns mostly carry **n** or **y**. ``calima-egy-r13`` uses only **y** and
+  **na**.
+
 * **stt** - State
 
   * **c** - Construct/Poss/Idafa
@@ -254,7 +259,8 @@ All these features have a closed set of possible values as described below.
 
   * **0** - No enclitic
   * **na** - Not applicable
-  * **1s_dobj** - 1st person singular direct object
+  * **1s_dobj** - 1st person singular direct object, the only direct object
+    value, used after another object pronoun (e.g. *hAniy*)
   * **1s_iobj** - 1st person singular indirect object
   * **1p_iobj** - 1st person plural indirect object
   * **2p_iobj** - 2nd person plural indirect object
